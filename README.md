@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ProofLedger
 
-## Getting Started
+**Every charge has proof.**  
+ProofLedger converts verified digital deliverables into cryptographically traceable, Stripe-settled financial transactions (**Proof of Billable Work**).
 
-First, run the development server:
+## Implemented Ecosystem (v2.0)
+
+- **Real Authentication & Multi-Org RBAC:** Salted `scrypt` password auth, email verification tokens, single-use password reset with session revocation, revocable DB sessions (`user_sessions`), multi-organisation memberships & invitations, and isolated Demo Identity Mode (`/login`, `/register`, `/verify-email`, `/reset-password`, `/settings`).
+- **Role-Specific Portals:**
+  - **Buyer Portal (`/buyer`, `/buyer/vendors`, `/buyer/reports`):** Procurement dashboard, vendor directory & invites, contract negotiation/drafting, manual/metered contracts, private ground-truth manifests, partial capture approval, payment-gated dataset downloads, live analytics & CSV exports.
+  - **Vendor Portal (`/vendor`, `/vendor/earnings`, `/vendor/payouts`):** Assigned contract acceptance/countering, JSON/CSV uploads & versioned corrections, privacy-preserving rejection reasons (gold `expected_label` never exposed), disputes, earnings & invoices ledger, and capability-gated Stripe Connect payouts.
+  - **Reviewer Portal (`/reviewer`, `/reviewer/disputes`):** QA queue for `REVIEW_REQUIRED` records, mandatory evidence-backed justifications, and dispute escalation resolution.
+  - **Admin Console (`/admin`):** User/organisation suspension controls, `system_config` editor, security & email outbox inspection, Stripe webhook logs, reconciliation exceptions, and audit activity monitor.
+- **Interactive Product Showcase (`/showcase` & Welcome Stage):** Built with Stageshow (`Stage`, `Window`, `Badge`, `Button`, `Count`, `Connector`, `States`), demonstrating automated verification, partial Stripe capture, private ground-truth isolation, duplicate billing locks, and tamper-evident audit chains at desktop and `390px` compact viewports.
+- **Verification & Tamper-Evident Evidence:** 7-step deterministic verification precedence, SHA-256 content/receipt/policy hashing, transactionally serialized hash-chained `audit_events`, and 6-layer integrity verification (`/contracts/[id]/evidence`).
+- **Complete Stripe Integration:**
+  - **PaymentIntents:** Manual-capture holds (`capture_method: "manual"`), Stripe Elements checkout, server-side partial capture (`amount_to_capture`), conservative `$0.50 USD` (`50` minor units) minimum settlement policy, reauthorisation, cancellation, and signed raw-body webhooks.
+  - **Stripe Billing:** Customer, Billing Meter, Product, metered Price, `send_invoice` Subscription provisioning, idempotent meter events, and finalized usage invoices with `(contract_id, billable_identity)` exclusivity across billing modes.
+  - **Refunds & Connect:** Partial/full Stripe refunds capped at remaining refundable capture, post-settlement credit/debit adjustment ledger, and capability-gated Stripe Connect Express checks.
+
+## Verification Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test         # Vitest unit & integration tests (31 tests across 8 files)
+npm run typecheck
+npm run lint
+npm run build
+npx playwright test --reporter=list
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables & Guardrails
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+See [.env.example](file:///d:/new%20apps/app/.env.example) and [docs/KNOWN_LIMITATIONS.md](file:///d:/new%20apps/app/docs/KNOWN_LIMITATIONS.md).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Monetary Math:** Strictly integer minor units (`usd` cents).
+- **Fail-Closed Payment Config:** Partial, malformed, or live-mode (`sk_live_` / `pk_live_`) Stripe keys trigger `CONFIGURATION_ERROR` rather than silently activating simulation.
+- **Deployment Note:** Local SQLite runs with `WAL` + `PRAGMA foreign_keys = ON` + `BEGIN IMMEDIATE`. Do not deploy persistent SQLite onto ephemeral serverless filesystems (e.g., Vercel); supply `DATABASE_URL` + Supabase credentials to run against [postgres-repository.ts](file:///d:/new%20apps/app/src/lib/db/postgres-repository.ts) and [001_initial_schema.sql](file:///d:/new%20apps/app/supabase/migrations/001_initial_schema.sql) / [002_v2_ecosystem.sql](file:///d:/new%20apps/app/supabase/migrations/002_v2_ecosystem.sql).

@@ -1,0 +1,50 @@
+/* ProofLedger visual token mapping onto Stageshow kit */
+.look-proofledger .ss-stage {
+  --ss-accent: #635bff;
+  --ss-accent-2: #818cf8;
+  --ss-accent-soft: rgba(99, 91, 255, 0.12);
+  --ss-canvas: #f8fafc;
+  --ss-surface: #ffffff;
+  --ss-raised: #ffffff;
+  --ss-chrome: #ffffff;
+  --ss-well: #eef2f7;
+  --ss-line: rgba(15, 23, 42, 0.08);
+  --ss-line-faint: rgba(15, 23, 42, 0.05);
+  --ss-text-strong: #0f172a;
+  --ss-text: #475569;
+  --ss-text-faint: #94a3b8;
+  --ss-icon: #475569;
+  --ss-icon-faint: #cbd5e1;
+  --ss-success: #10b981;
+  --ss-success-soft: rgba(16, 185, 129, 0.12);
+  --ss-success-text: #047857;
+  --ss-warning: #f59e0b;
+  --ss-warning-soft: rgba(245, 158, 11, 0.14);
+  --ss-warning-text: #b45309;
+  --ss-danger: #ef4444;
+  --ss-danger-soft: rgba(239, 68, 68, 0.12);
+  --ss-danger-text: #b91c1c;
+  --ss-font: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --ss-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 12px;
+  --ss-radius-window: 12px;
+  --ss-control: 30px;
+  --ss-row: 28px;
+}
+
+.look-proofledger .ss-stage[data-theme="dark"] {
+  --ss-canvas: #0b1120;
+  --ss-surface: #14213d;
+  --ss-raised: #1b2a4a;
+  --ss-chrome: #0b1120;
+  --ss-well: #060b16;
+  --ss-line: rgba(255, 255, 255, 0.1);
+  --ss-line-faint: rgba(255, 255, 255, 0.06);
+  --ss-text-strong: #f8fafc;
+  --ss-text: #94a3b8;
+  --ss-text-faint: #64748b;
+  --ss-icon: #94a3b8;
+  --ss-icon-faint: #475569;
+}

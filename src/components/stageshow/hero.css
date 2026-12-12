@@ -1,0 +1,284 @@
+.look-proofledger.pl-hero {
+  position: relative;
+
+  & .ss-stage {
+    overflow: hidden;
+    border-radius: 14px;
+    background: #eef2f7;
+    font: 12px/1.4 var(--ss-font);
+    color: var(--ss-text-strong);
+  }
+
+  .pl-hero-win {
+    position: absolute;
+    left: 64px;
+    top: 22px;
+    width: 652px;
+    height: 376px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  & [data-layout="compact"] .pl-hero-win {
+    left: 16px;
+    top: 16px;
+    width: 364px;
+    height: 274px;
+  }
+
+  /* Navy ProofLedger sidebar matching real app tokens */
+  .pl-side {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 14px 10px;
+    background: #14213d;
+    color: #e2e8f0;
+  }
+
+  .pl-side__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+
+  .pl-side__mark {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: #635bff;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .pl-side__name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .pl-side__nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+
+  .pl-side__nav[data-on] {
+    background: rgba(99, 91, 255, 0.25);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .pl-side .ss-bar {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Main verification body inside window: constrain focal content inside the 680px stage while chrome bleeds */
+  .pl-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 472px;
+    padding: 14px 16px 0;
+    height: 100%;
+    background: #ffffff;
+  }
+
+  & [data-layout="compact"] .pl-main {
+    width: 326px;
+    padding: 12px 14px 0;
+    gap: 8px;
+  }
+
+  .pl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .pl-head__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+    letter-spacing: -0.01em;
+  }
+
+  .pl-head__sub {
+    font-size: 11px;
+    font-family: var(--ss-mono);
+    color: var(--ss-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pl-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .pl-summary__eligible {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pl-summary__label {
+    font-size: 10.5px;
+    color: var(--ss-text);
+  }
+
+  .pl-summary__val {
+    font-family: var(--ss-mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pl-summary__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .pl-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pl-vrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 52px;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--ss-line-faint);
+    transition: background 0.16s ease;
+  }
+
+  .pl-vrow[data-highlight] {
+    background: rgba(16, 185, 129, 0.06);
+  }
+
+  .pl-vrow__id {
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ss-text-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pl-vrow__amt {
+    text-align: right;
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ss-text-strong);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Satellite Stripe Settlement Receipt straddling left sidebar edge */
+  .pl-receipt {
+    position: absolute;
+    left: 16px;
+    top: 196px;
+    width: 202px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--ss-raised);
+    box-shadow: var(--ss-shadow-satellite);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    transition: opacity 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+      transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 6;
+  }
+
+  .pl-receipt[data-show] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  & [data-layout="compact"] .pl-receipt {
+    left: 18px;
+    top: 216px;
+    width: 214px;
+    padding: 10px 12px;
+  }
+
+  .pl-receipt__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .pl-receipt__brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+
+  .pl-receipt__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid var(--ss-line);
+    margin-top: 6px;
+  }
+
+  .pl-receipt__total-label {
+    font-size: 10.5px;
+    color: var(--ss-text);
+  }
+
+  .pl-receipt__total-amt {
+    font-family: var(--ss-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #047857;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pl-receipt__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ss-text);
+    margin-top: 4px;
+  }
+
+  .pl-receipt__hash {
+    font-family: var(--ss-mono);
+    font-size: 10px;
+    color: var(--ss-text);
+  }
+}
